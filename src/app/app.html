@@ -1,0 +1,16 @@
+<main class="game-viewport">
+  @switch (engine.screen()) {
+    @case ('lobby') {
+      <app-lobby></app-lobby>
+    }
+    @case ('player-selection') {
+      <app-player-selection></app-player-selection>
+    }
+    @case ('playing') {
+      <app-game-board></app-game-board>
+    }
+    @case ('victory') {
+      <app-victory-screen></app-victory-screen>
+    }
+  }
+</main>
