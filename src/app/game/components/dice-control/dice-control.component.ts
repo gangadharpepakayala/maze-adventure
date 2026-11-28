@@ -7,8 +7,12 @@ import { GameEngine } from '../../engine/game-engine';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="dice-control-row">
-      <!-- Direct Clickable 3D Dice (Clean single-element control matching user request) -->
+    <div 
+      class="dice-control-row"
+      [style.--turn-color]="engine.activePlayer()?.colorHex || '#10b981'"
+      [style.--turn-accent]="engine.activePlayer()?.accentHex || '#059669'"
+      [style.--turn-ring]="engine.activePlayer()?.ringHex || '#34d399'">
+      <!-- Direct Clickable 3D Dice colored to match active player's pawn -->
       <div 
         class="dice-viewport" 
         [class.is-rolling]="engine.isRolling()"
@@ -54,8 +58,8 @@ import { GameEngine } from '../../engine/game-engine';
 
         <!-- Interactive Tap Hint Pill -->
         @if (engine.canRoll()) {
-          <div class="dice-tap-pill">
-            <span>ROLL</span>
+          <div class="dice-tap-pill" [class.bonus-pill]="engine.consecutiveSixes() > 0">
+            <span>{{ engine.consecutiveSixes() > 0 ? 'BONUS!' : 'ROLL' }}</span>
           </div>
         }
       </div>
@@ -119,10 +123,10 @@ import { GameEngine } from '../../engine/game-engine';
 
     @keyframes diceReadyPulse {
       0%, 100% {
-        filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.6));
+        filter: drop-shadow(0 0 8px var(--turn-ring));
       }
       50% {
-        filter: drop-shadow(0 0 20px rgba(250, 204, 21, 0.95)) drop-shadow(0 0 6px rgba(234, 88, 12, 0.8));
+        filter: drop-shadow(0 0 22px var(--turn-ring)) drop-shadow(0 0 8px var(--turn-color));
       }
     }
 
@@ -157,15 +161,16 @@ import { GameEngine } from '../../engine/game-engine';
       position: absolute;
       width: 66px;
       height: 66px;
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
-      border: 2.5px solid #cbd5e1;
+      background: linear-gradient(145deg, var(--turn-ring) 0%, var(--turn-color) 55%, var(--turn-accent) 100%);
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
       border-radius: 14px;
-      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1), inset 0 2px 2px rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.55);
       display: flex;
       justify-content: space-around;
       align-items: center;
       padding: 7px;
       box-sizing: border-box;
+      transition: background 0.35s ease;
 
       &.front  { transform: translateZ(33px); }
       &.back   { transform: rotateY(180deg) translateZ(33px); }
@@ -178,18 +183,19 @@ import { GameEngine } from '../../engine/game-engine';
     .pip {
       width: 11px;
       height: 11px;
-      background: #1e293b; /* Dark charcoal dots */
+      background: #ffffff;
       border-radius: 50%;
-      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 -1px 2px rgba(0, 0, 0, 0.15);
 
       &.pip-center {
         position: absolute;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background: #dc2626; /* Crimson center pip */
+        background: #fef08a; /* Warm gold center pip */
         width: 14px;
         height: 14px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.55), 0 0 6px rgba(254, 240, 138, 0.6);
       }
       &.pip-top-left {
         position: absolute;
@@ -214,13 +220,19 @@ import { GameEngine } from '../../engine/game-engine';
     .dice-tap-pill {
       position: absolute;
       bottom: -14px;
-      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-      border: 1.5px solid #fef08a;
+      background: linear-gradient(180deg, var(--turn-color) 0%, var(--turn-accent) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
       border-radius: 12px;
-      padding: 1px 8px;
+      padding: 1px 9px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
       pointer-events: none;
       animation: bounceHint 1.2s infinite ease-in-out;
+      transition: background 0.35s ease;
+
+      &.bonus-pill {
+        background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+        border-color: #fef08a;
+      }
 
       span {
         font-family: 'Cinzel', serif;

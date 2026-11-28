@@ -25,6 +25,7 @@ export class GameEngine {
   public readonly isRolling = signal<boolean>(false);
   public readonly isMoving = signal<boolean>(false);
   public readonly lastDiceRoll = signal<number | null>(null);
+  public readonly consecutiveSixes = signal<number>(0);
   public readonly turnNumber = signal<number>(1);
   public readonly winner = signal<Player | null>(null);
   public readonly activeSpecialEvent = signal<SpecialTileEvent | null>(null);
@@ -146,6 +147,7 @@ export class GameEngine {
     this.isRolling.set(false);
     this.isMoving.set(false);
     this.lastDiceRoll.set(null);
+    this.consecutiveSixes.set(0);
     this.turnNumber.set(1);
     this.winner.set(null);
     this.activeSpecialEvent.set(null);
@@ -173,6 +175,12 @@ export class GameEngine {
     this.lastDiceRoll.set(roll);
     this.isRolling.set(false);
 
+    if (roll === 6) {
+      this.consecutiveSixes.set(this.consecutiveSixes() + 1);
+    } else {
+      this.consecutiveSixes.set(0);
+    }
+
     // Update player stats
     player.stats.totalRolls++;
     if (roll > player.stats.highestRoll) {
@@ -188,7 +196,7 @@ export class GameEngine {
       );
       this.soundManager.playSetback();
       await new Promise(resolve => setTimeout(resolve, 1400));
-      this.finishTurn();
+      this.finishTurn(roll);
       return;
     }
 
@@ -283,7 +291,7 @@ export class GameEngine {
     }
 
     this.history.set([historyEntry, ...this.history()]);
-    this.finishTurn();
+    this.finishTurn(steps);
   }
 
   // Teleport/jump pawn to destination
@@ -308,10 +316,36 @@ export class GameEngine {
     this.isMoving.set(false);
   }
 
-  // Finish current player turn & advance to next
-  private finishTurn(): void {
-    const nextIdx = TurnManager.getNextPlayerIndex(this.activePlayerIndex(), this.players());
+  // Finish current player turn: grant bonus roll on 6 (up to 2 consecutive 6s; stop on 3rd 6)
+  private finishTurn(lastRoll?: number): void {
     const playerList = this.players();
+    const currentIdx = this.activePlayerIndex();
+    const currentPlayer = playerList[currentIdx];
+
+    if (lastRoll === 6 && currentPlayer && !currentPlayer.hasWon) {
+      const sixCount = this.consecutiveSixes();
+      if (sixCount < 3) {
+        // Extra chance! Keep same player active
+        currentPlayer.previousStep = currentPlayer.currentStep;
+        this.players.set([...playerList]);
+        this.turnNumber.set(this.turnNumber() + 1);
+
+        this.statusMessage.set(
+          sixCount === 1
+            ? `🎲 ${currentPlayer.name} rolled a 6! Extra chance — Roll again!`
+            : `🔥 ${currentPlayer.name} rolled another 6! Final bonus roll!`
+        );
+        this.saveGame();
+        return;
+      }
+
+      // 3 consecutive 6s: stop and pass turn without extra chance
+      this.consecutiveSixes.set(0);
+    } else {
+      this.consecutiveSixes.set(0);
+    }
+
+    const nextIdx = TurnManager.getNextPlayerIndex(currentIdx, playerList);
 
     playerList.forEach((p, idx) => {
       p.isActive = idx === nextIdx;
@@ -323,7 +357,11 @@ export class GameEngine {
     this.turnNumber.set(this.turnNumber() + 1);
 
     const nextPlayer = playerList[nextIdx];
-    this.statusMessage.set(`${nextPlayer.name}'s Turn - Roll the Dice!`);
+    this.statusMessage.set(
+      lastRoll === 6
+        ? `🛑 Three 6s in a row! No extra roll — ${nextPlayer.name}'s Turn!`
+        : `${nextPlayer.name}'s Turn - Roll the Dice!`
+    );
     this.saveGame();
   }
 
