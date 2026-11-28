@@ -17,6 +17,7 @@ export class CameraController {
 
   private isDragging: boolean = false;
   private lastDragPos = { x: 0, y: 0 };
+  private lastPinchDist: number | null = null;
 
   constructor(targetContainer: Container, canvasElement: HTMLCanvasElement, bounds: CameraBounds) {
     this.targetContainer = targetContainer;
@@ -53,16 +54,18 @@ export class CameraController {
 
   private initInteraction(): void {
     const el = this.canvasElement;
+    el.style.touchAction = 'none';
 
-    // Pointer Drag
+    // Pointer Drag (single pointer)
     el.addEventListener('pointerdown', (e) => {
+      if (this.lastPinchDist !== null) return;
       this.isDragging = true;
       this.lastDragPos = { x: e.clientX, y: e.clientY };
       el.style.cursor = 'grabbing';
     });
 
     window.addEventListener('pointermove', (e) => {
-      if (!this.isDragging) return;
+      if (!this.isDragging || this.lastPinchDist !== null) return;
       const dx = e.clientX - this.lastDragPos.x;
       const dy = e.clientY - this.lastDragPos.y;
       this.lastDragPos = { x: e.clientX, y: e.clientY };
@@ -78,6 +81,39 @@ export class CameraController {
       if (this.isDragging) {
         this.isDragging = false;
         el.style.cursor = 'grab';
+      }
+    });
+
+    // Two-Finger Pinch Zoom for Mobile
+    el.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 2) {
+        this.isDragging = false;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        this.lastPinchDist = Math.hypot(dx, dy);
+      }
+    }, { passive: true });
+
+    el.addEventListener('touchmove', (e) => {
+      if (e.touches.length === 2 && this.lastPinchDist !== null) {
+        e.preventDefault();
+        const t0 = e.touches[0];
+        const t1 = e.touches[1];
+        const dist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+        if (this.lastPinchDist > 0) {
+          const rect = el.getBoundingClientRect();
+          const midX = (t0.clientX + t1.clientX) / 2 - rect.left;
+          const midY = (t0.clientY + t1.clientY) / 2 - rect.top;
+          const factor = dist / this.lastPinchDist;
+          this.zoomAtPoint(midX, midY, factor);
+        }
+        this.lastPinchDist = dist;
+      }
+    }, { passive: false });
+
+    el.addEventListener('touchend', (e) => {
+      if (e.touches.length < 2) {
+        this.lastPinchDist = null;
       }
     });
 

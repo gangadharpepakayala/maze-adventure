@@ -75,8 +75,11 @@ import { GameEngine } from '../../engine/game-engine';
       align-items: center;
       gap: 6px;
       pointer-events: auto;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       font-family: 'Outfit', sans-serif;
       position: relative;
+      z-index: 125;
     }
 
     /* 3D White Dice Cube */

@@ -145,6 +145,46 @@ import { GameEngine } from '../../engine/game-engine';
       0% { transform: translateY(-15px) scale(0.9); opacity: 0; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
+
+    @media (max-width: 768px) {
+      .jungle-turn-cartouche {
+        padding: 4px 14px;
+        gap: 8px;
+        border-width: 2px;
+        border-radius: 18px;
+
+        .leaf-decor {
+          font-size: 1rem;
+        }
+
+        .active-player-name {
+          font-size: 0.95rem;
+        }
+
+        .turn-subtitle {
+          font-size: 0.68rem;
+        }
+      }
+
+      .special-alert {
+        padding: 6px 14px;
+        gap: 8px;
+
+        .alert-icon {
+          font-size: 1.3rem;
+        }
+
+        .alert-content {
+          .alert-title {
+            font-size: 0.9rem;
+          }
+
+          .alert-desc {
+            font-size: 0.76rem;
+          }
+        }
+      }
+    }
   `]
 })
 export class TurnBannerComponent {

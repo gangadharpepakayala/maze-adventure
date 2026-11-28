@@ -252,12 +252,15 @@ import { SettingsModalComponent } from '../settings-modal/settings-modal.compone
   `,
   styles: [`
     .game-board-layout {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
       overflow: hidden;
       background: #467a3f; /* Deep lush jungle frame */
       user-select: none;
+      -webkit-user-select: none;
     }
 
     /* PixiJS Central Canvas Viewport */
@@ -267,6 +270,7 @@ import { SettingsModalComponent } from '../settings-modal/settings-modal.compone
       width: 100%;
       height: 100%;
       cursor: grab;
+      touch-action: none;
       z-index: 1;
 
       &:active {
@@ -277,7 +281,7 @@ import { SettingsModalComponent } from '../settings-modal/settings-modal.compone
     /* Fixed Top & Bottom Overlays */
     .top-overlay-area,
     .bottom-overlay-area {
-      position: absolute;
+      position: fixed;
       left: 0;
       right: 0;
       display: flex;
@@ -291,12 +295,14 @@ import { SettingsModalComponent } from '../settings-modal/settings-modal.compone
 
     .top-overlay-area {
       top: 0;
-      padding: 12px 22px;
+      padding: max(12px, env(safe-area-inset-top)) 22px 8px;
+      gap: 10px;
     }
 
     .bottom-overlay-area {
       bottom: 0;
-      padding: 0 22px 18px;
+      padding: 0 22px max(18px, env(safe-area-inset-bottom));
+      z-index: 120;
     }
 
     .bottom-main-row {
@@ -547,8 +553,8 @@ import { SettingsModalComponent } from '../settings-modal/settings-modal.compone
 
     /* Floating Navigation Controls (Right Edge) */
     .board-nav-controls {
-      position: absolute;
-      right: 18px;
+      position: fixed;
+      right: max(14px, env(safe-area-inset-right));
       top: 50%;
       transform: translateY(-50%);
       display: flex;
@@ -592,6 +598,55 @@ import { SettingsModalComponent } from '../settings-modal/settings-modal.compone
         &.active {
           background: #22c55e;
           color: #fff;
+        }
+      }
+    }
+
+    /* Mobile & Compact Screen Responsiveness */
+    @media (max-width: 768px) {
+      .top-overlay-area {
+        padding: max(8px, env(safe-area-inset-top)) 10px 6px;
+        gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .top-left {
+        order: 1;
+      }
+
+      .top-right {
+        order: 2;
+        gap: 6px;
+      }
+
+      .top-center {
+        order: 3;
+        flex: 1 0 100%;
+        margin-top: 2px;
+      }
+
+      .bottom-overlay-area {
+        padding: 0 10px max(12px, env(safe-area-inset-bottom));
+      }
+
+      .settings-gear-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.05rem;
+      }
+
+      .board-nav-controls {
+        right: max(8px, env(safe-area-inset-right));
+        padding: 6px 4px;
+        gap: 5px;
+        border-radius: 12px;
+
+        .nav-btn {
+          width: 32px;
+          height: 32px;
+          font-size: 0.95rem;
+          border-radius: 8px;
         }
       }
     }

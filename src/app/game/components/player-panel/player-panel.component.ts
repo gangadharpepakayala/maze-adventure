@@ -186,6 +186,48 @@ import { Player } from '../../models/player.model';
       from { transform: scale(0.8); opacity: 0.5; }
       to { transform: scale(1.3); opacity: 1; }
     }
+
+    @media (max-width: 768px) {
+      .player-pill-card {
+        min-width: 118px;
+        padding: 4px 10px 4px 4px;
+        gap: 7px;
+        border-width: 1.5px;
+
+        &.active-turn {
+          transform: scale(1.03);
+        }
+      }
+
+      .pawn-avatar-circle {
+        width: 34px;
+        height: 34px;
+      }
+
+      .pawn-mini {
+        transform: scale(0.75);
+      }
+
+      .pill-header .player-name {
+        font-size: 0.78rem;
+      }
+
+      .step-line {
+        gap: 2px;
+
+        .step-label {
+          font-size: 0.68rem;
+        }
+
+        .step-val {
+          font-size: 0.95rem;
+        }
+
+        .step-total {
+          font-size: 0.65rem;
+        }
+      }
+    }
   `]
 })
 export class PlayerPanelComponent {
