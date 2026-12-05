@@ -687,6 +687,11 @@ export class GameBoardComponent implements AfterViewInit, OnDestroy {
     const players = this.engine.players();
     this.boardRenderer.pawnRenderer.initPawns(players, tiles);
 
+    // Focus camera on active pawn right away (especially important for zoomed-in mobile view)
+    if (this.engine.settings().autoCamera && players.length > 0) {
+      this.boardRenderer.focusOnActivePlayer(players, this.engine.activePlayerIndex(), tiles);
+    }
+
     // Register the special tile animation dispatcher in game engine!
     this.engine.specialTileAnimationHandler = async (player, startTile, targetTile, type) => {
       const isFast = this.engine.settings().fastMode;

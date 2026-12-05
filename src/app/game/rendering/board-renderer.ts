@@ -103,8 +103,12 @@ export class BoardRenderer {
     this.cameraController.fitToScreen(false);
 
     window.addEventListener('resize', () => {
-      if (this.app) {
-        this.cameraController?.fitToScreen(true);
+      if (this.app && this.cameraController) {
+        if (this.cameraController.isMobileDevice()) {
+          this.cameraController.reclampCurrentView();
+        } else {
+          this.cameraController.fitToScreen(true);
+        }
       }
     });
   }
@@ -1434,7 +1438,8 @@ export class BoardRenderer {
     const tile = tiles[activePlayer.currentStep - 1];
     if (!tile) return;
 
-    this.cameraController.focusOnWorldPoint(tile.worldX, tile.worldY, 1.0, true);
+    const targetZoom = this.cameraController.isMobileDevice() ? 1.55 : 1.0;
+    this.cameraController.focusOnWorldPoint(tile.worldX, tile.worldY, targetZoom, true);
   }
 
   public destroy(): void {

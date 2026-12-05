@@ -276,6 +276,14 @@ import { GameEngine } from '../../engine/game-engine';
       0% { transform: scale(0.5) translateY(12px); opacity: 0; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
+
+    @media (max-width: 768px), (pointer: coarse) {
+      .dice-control-row {
+        transform: scale(1.3);
+        transform-origin: bottom center;
+        margin-bottom: 10px;
+      }
+    }
   `]
 })
 export class DiceControlComponent {

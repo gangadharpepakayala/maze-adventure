@@ -13,7 +13,7 @@ export class CameraController {
 
   public zoom: number = 1;
   public minZoom: number = 0.55;
-  public maxZoom: number = 2.0;
+  public maxZoom: number = 2.8;
 
   private isDragging: boolean = false;
   private lastDragPos = { x: 0, y: 0 };
@@ -24,6 +24,21 @@ export class CameraController {
     this.canvasElement = canvasElement;
     this.bounds = bounds;
     this.initInteraction();
+  }
+
+  public isMobileDevice(): boolean {
+    const rect = this.canvasElement.getBoundingClientRect();
+    return (
+      rect.width <= 768 ||
+      (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches) ||
+      (typeof navigator !== 'undefined' && (navigator.maxTouchPoints > 0 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)))
+    );
+  }
+
+  public reclampCurrentView(): void {
+    const clamped = this.clampPosition(this.targetContainer.x, this.targetContainer.y, this.zoom);
+    this.targetContainer.x = clamped.x;
+    this.targetContainer.y = clamped.y;
   }
 
   private clampPosition(x: number, y: number, currentZoom: number): { x: number; y: number } {
@@ -195,8 +210,8 @@ export class CameraController {
     const rect = this.canvasElement.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    // Optimal zoom to fit 3-4 tracks on screen (matching reference image framing)
-    const optimalZoom = rect.width / this.bounds.worldWidth;
+    // Optimal zoom: closer on mobile devices so pawns & tiles are easy to read
+    const optimalZoom = this.isMobileDevice() ? 1.55 : rect.width / this.bounds.worldWidth;
     const useZoom = targetZoom ? Math.max(this.minZoom, Math.min(this.maxZoom, targetZoom)) : optimalZoom;
     const screenCenterX = rect.width / 2;
     // Downward offset (+35px) ensures top turn banner and top UI never cover the active road tracks
