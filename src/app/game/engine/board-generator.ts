@@ -12,9 +12,9 @@ export interface BoardConfig {
 }
 
 export const DEFAULT_BOARD_CONFIG: BoardConfig = {
-  totalTiles: 1000,
+  totalTiles: 500,
   cols: 25,
-  rows: 40,
+  rows: 20,
   tileWidth: 50,
   tileHeight: 38,
   tileGap: 6,
@@ -34,28 +34,28 @@ export class BoardGenerator {
     const tiles: Tile[] = [];
 
     // Continuous Serpentine Adventure Road:
-    // 40 Tracks total (25 steps per track = 1000 steps).
+    // 20 Tracks total (25 steps per track = 500 steps).
     // Each standard track has:
     //   - 21 straight steps (stepPitch = 40px)
     //   - 4 curving steps along a smooth 180° semi-circular U-turn (radius = 77.5px)
     // Even tracks (0, 2, 4...) run Left -> Right, looping up on the Right.
     // Odd tracks (1, 3, 5...) run Right -> Left, looping up on the Left.
-    // Track 39 (Steps 976-1000) runs straight Right -> Left across the Sacred Sun Temple summit!
+    // Track 19 (Steps 476-500) runs straight Right -> Left across the Sacred Sun Temple summit!
     const straightSteps = 21;
     const turnSteps = 4;
     const startX = 200;
     const endX = 1000;
     const rowSpacing = 155;
     const turnRadius = rowSpacing / 2;
-    const totalTracks = 40;
+    const totalTracks = 20;
     const totalHeight = paddingY * 2 + (totalTracks - 1) * rowSpacing;
 
     for (let step = 1; step <= totalTiles; step++) {
       const idx = step - 1;
-      const trackIdx = Math.floor(idx / 25); // 0 (bottom) to 39 (top)
+      const trackIdx = Math.floor(idx / 25); // 0 (bottom) to 19 (top)
       const stepInTrack = idx % 25; // 0 to 24
       const isEvenTrack = trackIdx % 2 === 0;
-      const isLastTrack = trackIdx === 39;
+      const isLastTrack = trackIdx === 19;
       const trackY = totalHeight - paddingY - trackIdx * rowSpacing;
 
       let worldX: number;
@@ -63,7 +63,7 @@ export class BoardGenerator {
       let rotation: number = 0;
 
       if (isLastTrack) {
-        // Track 39: Grand Ceremonial Summit Road (25 straight steps from X=1000 to X=200)
+        // Track 19: Grand Ceremonial Summit Road (25 straight steps from X=1000 to X=200)
         const frac = stepInTrack / 24;
         worldX = endX - frac * (endX - startX);
         worldY = trackY;
@@ -130,8 +130,8 @@ export class BoardGenerator {
     // No infinite loops: Predefined destinations that NEVER land on another special tile!
     const specialTileIndices = new Set<number>();
 
-    // Designate the ONE Danger Skull Tile randomly in the sacred temple zone (Steps 780 to 950)
-    const skullStep = Math.floor(Math.random() * 160) + 785;
+    // Designate the ONE Danger Skull Tile randomly in the sacred temple zone (Steps 390 to 470)
+    const skullStep = Math.floor(Math.random() * 80) + 390;
     specialTileIndices.add(skullStep);
 
     // List of advantage & setback types
@@ -140,10 +140,10 @@ export class BoardGenerator {
 
     // Plan randomized special tile placements:
     // User requirement: Dense distribution with random gaps including 2-step gaps,
-    // 3-5 step gaps, and occasional wider gaps (6-10 steps) across the 1000-step path!
+    // 3-5 step gaps, and occasional wider gaps (6-10 steps) across the 500-step path!
     let nextEligibleStep = Math.floor(Math.random() * 4) + 6;
 
-    while (nextEligibleStep < 990) {
+    while (nextEligibleStep < 490) {
       // Dynamic random gap selection:
       // ~25% chance: gap of 2 steps (e.g. tile 10 and tile 12!)
       // ~42% chance: gap of 3 to 5 steps (e.g. 3, 4, or 5 steps apart)
@@ -160,7 +160,7 @@ export class BoardGenerator {
 
       const candidateStep = nextEligibleStep + gap;
 
-      if (candidateStep >= 995) break;
+      if (candidateStep >= 495) break;
 
       if (candidateStep === skullStep || Math.abs(candidateStep - skullStep) <= 2) {
         nextEligibleStep = candidateStep + 4;
@@ -179,9 +179,9 @@ export class BoardGenerator {
       if (config.category === 'advantage') {
         const span = config.maxOffset - config.minOffset + 1;
         offset = config.minOffset + Math.floor(Math.random() * span);
-        // Ensure destination does not overshoot 998
-        if (candidateStep + offset >= 998) {
-          offset = Math.max(3, 995 - candidateStep);
+        // Ensure destination does not overshoot 498
+        if (candidateStep + offset >= 498) {
+          offset = Math.max(3, 495 - candidateStep);
         }
       } else {
         const span = Math.abs(config.minOffset - config.maxOffset) + 1;
@@ -195,10 +195,10 @@ export class BoardGenerator {
 
       const destStep = candidateStep + offset;
 
-      // Pre-check: Ensure destStep is within [2, 998] and not already a special tile
+      // Pre-check: Ensure destStep is within [2, 498] and not already a special tile
       if (
         destStep > 1 &&
-        destStep < 1000 &&
+        destStep < 500 &&
         !specialTileIndices.has(candidateStep) &&
         !specialTileIndices.has(destStep) &&
         !specialTileIndices.has(candidateStep - 1) &&
@@ -243,7 +243,7 @@ export class BoardGenerator {
         if (dest && dest.isSpecial) {
           // Adjust destination to next or previous safe normal tile
           let safeStep = dest.step + 1;
-          while (safeStep < 999 && tiles[safeStep - 1].isSpecial) {
+          while (safeStep < 499 && tiles[safeStep - 1].isSpecial) {
             safeStep++;
           }
           t.targetStep = safeStep;
@@ -253,15 +253,15 @@ export class BoardGenerator {
       }
     }
 
-    // Validate entire 1000-tile sequence
+    // Validate entire 500-tile sequence
     this.validateBoard(tiles);
 
     return { tiles, skullTileStep: skullStep };
   }
 
   private validateBoard(tiles: Tile[]): void {
-    if (tiles.length !== 1000) {
-      throw new Error(`Board generation error: expected exactly 1000 tiles, got ${tiles.length}`);
+    if (tiles.length !== 500) {
+      throw new Error(`Board generation error: expected exactly 500 tiles, got ${tiles.length}`);
     }
 
     const seenSteps = new Set<number>();
@@ -282,7 +282,7 @@ export class BoardGenerator {
       }
 
       if (tile.isSpecial) {
-        if (tile.targetStep < 1 || tile.targetStep > 1000) {
+        if (tile.targetStep < 1 || tile.targetStep > 500) {
           throw new Error(`Special tile ${tile.step} has invalid target step: ${tile.targetStep}`);
         }
         if (tile.targetStep === tile.step) {

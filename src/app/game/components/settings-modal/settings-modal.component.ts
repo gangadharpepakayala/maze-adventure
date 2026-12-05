@@ -57,23 +57,23 @@ import { SoundManager } from '../../audio/sound-manager';
             <div class="tiles-legend">
               <div class="legend-item advantage">
                 <span class="icon">🌴</span>
-                <div><strong>Steps 1–200:</strong> Tropical Forest — Dense canopy, palm groves & exotic orchids.</div>
+                <div><strong>Steps 1–100:</strong> Tropical Forest — Dense canopy, palm groves & exotic orchids.</div>
               </div>
               <div class="legend-item advantage">
                 <span class="icon">🌊</span>
-                <div><strong>Steps 201–400:</strong> River Rapids — Cascading waterfalls, riverbanks & wooden bridges.</div>
+                <div><strong>Steps 101–200:</strong> River Rapids — Cascading waterfalls, riverbanks & wooden bridges.</div>
               </div>
               <div class="legend-item advantage">
                 <span class="icon">🏛️</span>
-                <div><strong>Steps 401–600:</strong> Ancient Ruins — Overgrown temples, stone pillars & hidden caves.</div>
+                <div><strong>Steps 201–300:</strong> Ancient Ruins — Overgrown temples, stone pillars & hidden caves.</div>
               </div>
               <div class="legend-item advantage">
                 <span class="icon">⛰️</span>
-                <div><strong>Steps 601–800:</strong> Mountain Forest — Rocky pathways, crags & rope bridges.</div>
+                <div><strong>Steps 301–400:</strong> Mountain Forest — Rocky pathways, crags & rope bridges.</div>
               </div>
               <div class="legend-item advantage">
                 <span class="icon">👑</span>
-                <div><strong>Steps 801–1000:</strong> Sun Temple Sanctuary — Golden road & majestic Step 1000 finish!</div>
+                <div><strong>Steps 401–500:</strong> Sun Temple Sanctuary — Golden road & majestic Step 500 finish!</div>
               </div>
             </div>
           </section>
@@ -149,9 +149,9 @@ import { SoundManager } from '../../audio/sound-manager';
           <section class="section rules">
             <h3>🏆 Rules & Victory</h3>
             <ul>
-              <li>The board contains <strong>exactly 1000 numbered tiles</strong> in a serpentine jungle path.</li>
-              <li>First player to land on <strong>Step 1000</strong> wins!</li>
-              <li><strong>Exact Dice Roll Required:</strong> If your roll exceeds the remaining steps to 1000, your pawn stays in place until your next turn.</li>
+              <li>The board contains <strong>exactly 500 numbered tiles</strong> in a serpentine jungle path.</li>
+              <li>First player to land on <strong>Step 500</strong> wins!</li>
+              <li><strong>Exact Dice Roll Required:</strong> If your roll exceeds the remaining steps to 500, your pawn stays in place until your next turn.</li>
               <li>Multiple pawns on the same tile are automatically arranged neatly so all tokens remain clearly visible.</li>
             </ul>
           </section>

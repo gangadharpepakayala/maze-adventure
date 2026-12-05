@@ -39,7 +39,7 @@ import { Player } from '../../models/player.model';
           <div class="step-line">
             <span class="step-label">Step:</span>
             <span class="step-val">{{ player.currentStep }}</span>
-            <span class="step-total">/1000</span>
+            <span class="step-total">/500</span>
           </div>
         </div>
       </div>

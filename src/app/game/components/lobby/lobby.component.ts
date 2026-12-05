@@ -26,22 +26,22 @@ import { SettingsModalComponent } from '../settings-modal/settings-modal.compone
         <!-- Jungle Badge / Logo -->
         <div class="title-badge">
           <div class="badge-icon">🏛️</div>
-          <span class="badge-subtitle">EPIC 1000-STEP EXPEDITION ROAD</span>
+          <span class="badge-subtitle">EPIC 500-STEP EXPEDITION ROAD</span>
         </div>
 
         <h1 class="game-title">
-          <span class="title-gold">ROAD TO 1000</span>
+          <span class="title-gold">ROAD TO 500</span>
           <span class="title-green">THE JUNGLE ADVENTURE</span>
         </h1>
 
         <p class="game-tagline">
-          Embark on an epic 1,000-step continuous journey along the winding jungle road across five wilderness regions to the ancient Sun Temple.
+          Embark on an epic 500-step continuous journey along the winding jungle road across five wilderness regions to the ancient Sun Temple.
         </p>
 
         <!-- Feature Pills -->
         <div class="feature-pills">
           <span class="pill">🎲 2 to 4 Players</span>
-          <span class="pill">🗺️ 1000 Stone Steps</span>
+          <span class="pill">🗺️ 500 Stone Steps</span>
           <span class="pill">🌴 5 Wild Regions</span>
           <span class="pill">🏆 Sun Temple Finish</span>
         </div>

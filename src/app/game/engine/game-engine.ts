@@ -29,7 +29,7 @@ export class GameEngine {
   public readonly turnNumber = signal<number>(1);
   public readonly winner = signal<Player | null>(null);
   public readonly activeSpecialEvent = signal<SpecialTileEvent | null>(null);
-  public readonly statusMessage = signal<string>('Welcome to Road to 1000 – The Jungle Adventure!');
+  public readonly statusMessage = signal<string>('Welcome to Road to 500 – The Jungle Adventure!');
   public readonly history = signal<GameHistoryEntry[]>([]);
   public readonly settings = signal<GameSettings>({
     soundEnabled: true,
@@ -188,11 +188,11 @@ export class GameEngine {
     }
 
     // Check reachability
-    const check = DiceEngine.canReachTarget(player.currentStep, roll, 1000);
+    const check = DiceEngine.canReachTarget(player.currentStep, roll, 500);
 
     if (check.overshot) {
       this.statusMessage.set(
-        `${player.name} rolled a ${roll}! Needs exact ${check.stepsRemaining} to reach 1000. Stays at step ${player.currentStep}.`
+        `${player.name} rolled a ${roll}! Needs exact ${check.stepsRemaining} to reach 500. Stays at step ${player.currentStep}.`
       );
       this.soundManager.playSetback();
       await new Promise(resolve => setTimeout(resolve, 1400));
@@ -235,10 +235,10 @@ export class GameEngine {
     };
 
     // Check Winning condition
-    if (player.currentStep === 1000) {
+    if (player.currentStep === 500) {
       player.hasWon = true;
       this.winner.set(player);
-      this.statusMessage.set(`🏆 VICTORY! ${player.name} has conquered the Road to 1000!`);
+      this.statusMessage.set(`🏆 VICTORY! ${player.name} has conquered the Road to 500!`);
       this.soundManager.playVictory();
       this.history.set([historyEntry, ...this.history()]);
       this.screen.set('victory');
@@ -305,7 +305,7 @@ export class GameEngine {
     const hops = Math.min(Math.abs(diff), 8);
     for (let i = 1; i <= hops; i++) {
       const stepVal = Math.round(start + (diff * (i / hops)));
-      player.currentStep = Math.max(1, Math.min(1000, stepVal));
+      player.currentStep = Math.max(1, Math.min(500, stepVal));
       this.players.set([...this.players()]);
       this.soundManager.playPawnStep();
       await new Promise(resolve => setTimeout(resolve, isFast ? 60 : 100));

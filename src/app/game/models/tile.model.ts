@@ -14,7 +14,7 @@ export type SpecialTileType =
 export type TileCategory = 'normal' | 'advantage' | 'setback' | 'skull' | 'start' | 'finish';
 
 export interface Tile {
-  step: number;               // 1 to 1000
+  step: number;               // 1 to 500
   gridX: number;              // 0 to COLS - 1
   gridY: number;              // 0 to ROWS - 1
   worldX: number;             // Center x in world pixels

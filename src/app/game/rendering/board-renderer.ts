@@ -114,7 +114,7 @@ export class BoardRenderer {
   }
 
   // ==============================================================
-  // 1. Five Distinct Jungle Wilderness Environments (Steps 1 to 1000)
+  // 1. Five Distinct Jungle Wilderness Environments (Steps 1 to 500)
   // ==============================================================
   private renderJungleTerrain(): void {
     const bg = this.backgroundLayer;
@@ -126,18 +126,22 @@ export class BoardRenderer {
     bg.fill({ color: 0x182c16 }); // Deep ancient jungle frame
     bg.stroke({ width: 8, color: 0x0f1c0d });
 
-    // 2. FIVE ENVIRONMENTAL REGIONS (Bottom to Top Journey: Steps 1 to 1000)
-    // Region 5: Sun Temple Sanctuary (Y: 16 to 1400 | Steps 801–1000)
-    bg.rect(16, 16, w - 32, 1384);
+    // 2. FIVE ENVIRONMENTAL REGIONS (Bottom to Top Journey: Steps 1 to 500)
+    const r5End = Math.round(h * 0.21);
+    const r4End = Math.round(h * 0.42);
+    const r3End = Math.round(h * 0.63);
+    const r2End = Math.round(h * 0.82);
+
+    // Region 5: Sun Temple Sanctuary (Steps 401–500)
+    bg.rect(16, 16, w - 32, r5End - 16);
     bg.fill({ color: 0x854d0e }); // Golden sun temple earthen courtyards
-    // Ceremonial golden stone courtyards & sunburst clearings
-    bg.circle(w * 0.5, 380, 260);
+    bg.circle(w * 0.5, r5End * 0.45, 240);
     bg.fill({ color: 0xb45309, alpha: 0.6 });
-    bg.circle(w * 0.5, 380, 180);
+    bg.circle(w * 0.5, r5End * 0.45, 165);
     bg.fill({ color: 0xd97706, alpha: 0.5 });
-    bg.circle(w * 0.25, 600, 190);
+    bg.circle(w * 0.25, r5End * 0.75, 175);
     bg.fill({ color: 0x92400e, alpha: 0.5 });
-    bg.circle(w * 0.75, 600, 190);
+    bg.circle(w * 0.75, r5End * 0.75, 175);
     bg.fill({ color: 0x92400e, alpha: 0.5 });
 
     // Distant mountain silhouette against golden morning sky at the summit
@@ -154,62 +158,58 @@ export class BoardRenderer {
     ]);
     bg.fill({ color: 0x334155, alpha: 0.85 }); // Misty mountain peaks
 
-    // Region 4: Mountain Forest & Rocky Ridges (Y: 1400 to 2750 | Steps 601–800)
-    bg.rect(16, 1400, w - 32, 1350);
+    // Region 4: Mountain Forest & Rocky Ridges (Steps 301–400)
+    bg.rect(16, r5End, w - 32, r4End - r5End);
     bg.fill({ color: 0x3f3f46 }); // Highland mountain slate & crags
-    // Plateau rock outcrops
-    bg.ellipse(w * 0.3, 1800, 320, 110);
+    bg.ellipse(w * 0.3, r5End + (r4End - r5End) * 0.25, 300, 100);
     bg.fill({ color: 0x52525b, alpha: 0.7 });
-    bg.ellipse(w * 0.75, 2200, 280, 100);
+    bg.ellipse(w * 0.75, r5End + (r4End - r5End) * 0.6, 260, 95);
     bg.fill({ color: 0x475569, alpha: 0.65 });
-    bg.ellipse(w * 0.5, 2500, 300, 95);
+    bg.ellipse(w * 0.5, r5End + (r4End - r5End) * 0.85, 280, 90);
     bg.fill({ color: 0x52525b, alpha: 0.6 });
 
-    // Region 3: Deep Ancient Rainforest & Overgrown Ruins (Y: 2750 to 4150 | Steps 401–600)
-    bg.rect(16, 2750, w - 32, 1400);
+    // Region 3: Deep Ancient Rainforest & Overgrown Ruins (Steps 201–300)
+    bg.rect(16, r4End, w - 32, r3End - r4End);
     bg.fill({ color: 0x224a27 }); // Deep mysterious rainforest canopy
-    // Ancient mossy stone foundations & dark jungle clearings
-    bg.ellipse(w * 0.5, 3300, 340, 120);
+    bg.ellipse(w * 0.5, r4End + (r3End - r4End) * 0.35, 320, 110);
     bg.fill({ color: 0x2f6336, alpha: 0.75 });
-    bg.ellipse(w * 0.22, 3700, 260, 95);
+    bg.ellipse(w * 0.22, r4End + (r3End - r4End) * 0.65, 250, 90);
     bg.fill({ color: 0x1f4722, alpha: 0.8 });
-    bg.ellipse(w * 0.8, 3850, 270, 100);
+    bg.ellipse(w * 0.8, r4End + (r3End - r4End) * 0.8, 260, 95);
     bg.fill({ color: 0x2a5930, alpha: 0.75 });
 
-    // Region 2: Riverbank Wetlands & Waterside Greenery (Y: 4150 to 5350 | Steps 201–400)
-    bg.rect(16, 4150, w - 32, 1200);
+    // Region 2: Riverbank Wetlands & Waterside Greenery (Steps 101–200)
+    bg.rect(16, r3End, w - 32, r2End - r3End);
     bg.fill({ color: 0x2d6a36 }); // River wetlands
-    // Wetland water moss & silt meadows
-    bg.ellipse(w * 0.4, 4500, 320, 105);
+    bg.ellipse(w * 0.4, r3End + (r2End - r3End) * 0.3, 300, 100);
     bg.fill({ color: 0x3a7842, alpha: 0.7 });
-    bg.ellipse(w * 0.78, 4800, 280, 95);
+    bg.ellipse(w * 0.78, r3End + (r2End - r3End) * 0.6, 270, 90);
     bg.fill({ color: 0x448a4c, alpha: 0.65 });
-    bg.ellipse(w * 0.2, 5100, 250, 90);
+    bg.ellipse(w * 0.2, r3End + (r2End - r3End) * 0.85, 240, 85);
     bg.fill({ color: 0x34703b, alpha: 0.75 });
 
-    // Region 1: Tropical Forest Meadow & Basecamp (Y: 5350 to h - 16 | Steps 1–200)
-    bg.rect(16, 5350, w - 32, h - 5350 - 16);
+    // Region 1: Tropical Forest Meadow & Basecamp (Steps 1–100)
+    bg.rect(16, r2End, w - 32, h - r2End - 16);
     bg.fill({ color: 0x3e7e34 }); // Fresh lush tropical turf
-    // Sunlit flowering clearings
-    bg.ellipse(w * 0.3, 5600, 300, 100);
+    bg.ellipse(w * 0.3, r2End + (h - r2End) * 0.28, 290, 95);
     bg.fill({ color: 0x4ca03e, alpha: 0.5 });
-    bg.ellipse(w * 0.75, 5800, 310, 105);
+    bg.ellipse(w * 0.75, r2End + (h - r2End) * 0.55, 300, 100);
     bg.fill({ color: 0x54af45, alpha: 0.45 });
-    bg.ellipse(w * 0.5, 6050, 320, 110);
+    bg.ellipse(w * 0.5, r2End + (h - r2End) * 0.82, 310, 105);
     bg.fill({ color: 0x438e37, alpha: 0.55 });
 
     // 3. Multi-layer Organic Turf Clearings & Shading
     const turfClearings = [
-      { x: w * 0.25, y: 700, rx: 160, ry: 60, c: 0x9a5b14 },
-      { x: w * 0.72, y: 1100, rx: 180, ry: 65, c: 0x9a5b14 },
-      { x: w * 0.35, y: 1600, rx: 190, ry: 70, c: 0x475569 },
-      { x: w * 0.65, y: 2000, rx: 180, ry: 65, c: 0x52525b },
-      { x: w * 0.3, y: 3100, rx: 200, ry: 75, c: 0x27542c },
-      { x: w * 0.7, y: 3500, rx: 210, ry: 80, c: 0x27542c },
-      { x: w * 0.38, y: 4400, rx: 190, ry: 70, c: 0x387d44 },
-      { x: w * 0.68, y: 4700, rx: 200, ry: 75, c: 0x387d44 },
-      { x: w * 0.32, y: 5500, rx: 220, ry: 80, c: 0x48963b },
-      { x: w * 0.68, y: 5900, rx: 220, ry: 80, c: 0x48963b }
+      { x: w * 0.25, y: h * 0.11, rx: 160, ry: 60, c: 0x9a5b14 },
+      { x: w * 0.72, y: h * 0.17, rx: 180, ry: 65, c: 0x9a5b14 },
+      { x: w * 0.35, y: h * 0.28, rx: 190, ry: 70, c: 0x475569 },
+      { x: w * 0.65, y: h * 0.36, rx: 180, ry: 65, c: 0x52525b },
+      { x: w * 0.3,  y: h * 0.48, rx: 200, ry: 75, c: 0x27542c },
+      { x: w * 0.7,  y: h * 0.56, rx: 210, ry: 80, c: 0x27542c },
+      { x: w * 0.38, y: h * 0.68, rx: 190, ry: 70, c: 0x387d44 },
+      { x: w * 0.68, y: h * 0.76, rx: 200, ry: 75, c: 0x387d44 },
+      { x: w * 0.32, y: h * 0.86, rx: 220, ry: 80, c: 0x48963b },
+      { x: w * 0.68, y: h * 0.93, rx: 220, ry: 80, c: 0x48963b }
     ];
     turfClearings.forEach(tc => {
       bg.ellipse(tc.x, tc.y, tc.rx, tc.ry);
@@ -225,29 +225,13 @@ export class BoardRenderer {
     const w = this.worldWidth;
     const h = this.worldHeight;
 
-    // --- 🌊 RIVERS RUN ACROSS EVERY 4 TRACKS (Leaving lush jungle in between) ---
-    // The road has 40 tracks (Y: from ~6205 at Track 0 to ~160 at Track 39).
-    // River 1: between Track 1 & 2 (Y ≈ 5972)
-    // River 2: between Track 5 & 6 (Y ≈ 5352)
-    // River 3: between Track 9 & 10 (Y ≈ 4732)
-    // River 4: between Track 13 & 14 (Y ≈ 4112)
-    // River 5: between Track 17 & 18 (Y ≈ 3492)
-    // River 6: between Track 21 & 22 (Y ≈ 2872)
-    // River 7: between Track 25 & 26 (Y ≈ 2252)
-    // River 8: between Track 29 & 30 (Y ≈ 1632)
-    // River 9: between Track 33 & 34 (Y ≈ 1012)
-    // River 10: between Track 37 & 38 (Y ≈ 392)
+    // --- 🌊 RIVERS RUN ACROSS EVERY 4 TRACKS (20 tracks total: Y from ~3105 at Track 0 to ~160 at Track 19) ---
     const riverGaps = [
-      { y: 5972, waveAmp: 16 }, // River 1
-      { y: 5352, waveAmp: 15 }, // River 2
-      { y: 4732, waveAmp: 18 }, // River 3
-      { y: 4112, waveAmp: 14 }, // River 4
-      { y: 3492, waveAmp: 17 }, // River 5
-      { y: 2872, waveAmp: 15 }, // River 6
-      { y: 2252, waveAmp: 19 }, // River 7
-      { y: 1632, waveAmp: 14 }, // River 8
-      { y: 1012, waveAmp: 16 }, // River 9
-      { y: 392,  waveAmp: 14 }  // River 10
+      { y: 2872, waveAmp: 16 }, // River 1 (Track 1 & 2)
+      { y: 2252, waveAmp: 18 }, // River 2 (Track 5 & 6)
+      { y: 1632, waveAmp: 15 }, // River 3 (Track 9 & 10)
+      { y: 1012, waveAmp: 16 }, // River 4 (Track 13 & 14)
+      { y: 392,  waveAmp: 14 }  // River 5 (Track 17 & 18)
     ];
 
     riverGaps.forEach((rg, idx) => {
@@ -287,9 +271,9 @@ export class BoardRenderer {
 
     // --- 🏞️ DRAMATIC CASCADING WATERFALLS ---
     const waterfalls = [
-      { x: 90, y: 5930, height: 95 },  // Basecamp Highland Waterfall (Panel 1)
-      { x: w - 90, y: 4680, height: 100 }, // Wetland Falls (Right side)
-      { x: 90, y: 2210, height: 110 }, // Mountain Ravine Falls
+      { x: 90, y: 2830, height: 95 },     // Basecamp Highland Waterfall
+      { x: w - 90, y: 2210, height: 100 }, // Wetland Falls (Right side)
+      { x: 90, y: 1590, height: 110 },    // Rainforest Ravine Falls
       { x: w - 90, y: 960, height: 95 }   // Sun Temple Falls
     ];
 
@@ -389,7 +373,7 @@ export class BoardRenderer {
       stroke: { color: 0x451a03, width: 2 },
       align: 'center'
     });
-    const roadTitle = new Text({ text: 'Road to 1000', style: roadTitleStyle });
+    const roadTitle = new Text({ text: 'Road to 500', style: roadTitleStyle });
     roadTitle.anchor.set(0.5);
     roadTitle.position.set(plaqueX, plaqueY - 7);
     this.landmarksLayer.addChild(roadTitle);
@@ -540,7 +524,7 @@ export class BoardRenderer {
       stroke: { color: 0x78350f, width: 2.5 },
       align: 'center'
     });
-    const finishLabel = new Text({ text: '1000 FINISH', style: finishSignStyle });
+    const finishLabel = new Text({ text: '500 FINISH', style: finishSignStyle });
     finishLabel.anchor.set(0.5);
     finishLabel.position.set(sanctuaryX, finishPlaqueY);
     this.landmarksLayer.addChild(finishLabel);
@@ -552,13 +536,8 @@ export class BoardRenderer {
     trophyText.position.set(sanctuaryX, sanctuaryY - 130);
     this.landmarksLayer.addChild(trophyText);
 
-    // --- 🌉 10 WOODEN FOOTBRIDGES ACROSS THE RIVERS ---
+    // --- 🌉 5 WOODEN FOOTBRIDGES ACROSS THE RIVERS ---
     const bridgeConfigs = [
-      { x: 520, y: 5972 },
-      { x: 680, y: 5352 },
-      { x: 440, y: 4732 },
-      { x: 740, y: 4112 },
-      { x: 500, y: 3492 },
       { x: 660, y: 2872 },
       { x: 420, y: 2252 },
       { x: 720, y: 1632 },
@@ -606,9 +585,9 @@ export class BoardRenderer {
       });
     });
 
-    // --- 🏛️ CENTRAL MAYAN GOLDEN PYRAMID (Region 3 clearing, Y ≈ 3560) ---
+    // --- 🏛️ CENTRAL MAYAN GOLDEN PYRAMID (Region 3 clearing, Y ≈ 1785) ---
     const pyramidX = 600;
-    const pyramidY = 3560;
+    const pyramidY = 1785;
 
     // Pyramid base shadow
     lm.ellipse(pyramidX, pyramidY + 80, 160, 40);
@@ -728,7 +707,7 @@ export class BoardRenderer {
     }
 
     // B. DENSE OBJECTS & VEGETATION ON BOTH SIDES OF EVERY PATH & IN GAPS
-    for (let track = 0; track < 40; track++) {
+    for (let track = 0; track < 20; track++) {
       const trackY = h - 160 - track * 155;
       const gapY = trackY - 78;
 
@@ -1337,7 +1316,7 @@ export class BoardRenderer {
         finishIcon.position.set(tile.worldX, tile.worldY - 7);
         this.tilesLayer.addChild(finishIcon);
 
-        const finishTxt = new Text({ text: '1000', style: bannerStyle });
+        const finishTxt = new Text({ text: '500', style: bannerStyle });
         finishTxt.anchor.set(0.5);
         finishTxt.position.set(tile.worldX, tile.worldY + 11);
         this.tilesLayer.addChild(finishTxt);

@@ -19,7 +19,7 @@ import { GameEngine } from '../../engine/game-engine';
           
           <h1 class="winner-title">
             <span class="winner-name" [style.color]="winner.colorHex">{{ winner.name }}</span>
-            <span class="winner-tag">WINS THE ROAD TO 1000!</span>
+            <span class="winner-tag">WINS THE ROAD TO 500!</span>
           </h1>
 
           <!-- Winner 3D Pawn Showcase -->

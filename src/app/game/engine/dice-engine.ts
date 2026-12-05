@@ -3,7 +3,7 @@ export class DiceEngine {
     return Math.floor(Math.random() * 6) + 1;
   }
 
-  public static canReachTarget(currentStep: number, roll: number, finishStep: number = 1000): {
+  public static canReachTarget(currentStep: number, roll: number, finishStep: number = 500): {
     canMove: boolean;
     targetStep: number;
     overshot: boolean;

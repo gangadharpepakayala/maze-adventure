@@ -16,7 +16,7 @@ import { PlayerColorKey, PLAYER_PRESETS } from '../../models/player.model';
             <button class="btn-back" (click)="onBack()">← Back to Lobby</button>
           </div>
           <h2 class="title">Choose Expedition Party</h2>
-          <p class="subtitle">Select the number of adventurers for the 1000-step jungle adventure road</p>
+          <p class="subtitle">Select the number of adventurers for the 500-step jungle adventure road</p>
         </header>
 
         <!-- Player Count Selector (2, 3, 4) -->
